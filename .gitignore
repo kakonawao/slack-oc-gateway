@@ -1,0 +1,10 @@
+data/
+dist/
+node_modules/
+.idea/
+.env*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log

@@ -1,0 +1,25 @@
+{
+  "name": "slack-opencode-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/index.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@opencode/client": "^2.5.1",
+    "@slack/bolt": "^5.2.0",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@slack/cli-hooks": "^2.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
