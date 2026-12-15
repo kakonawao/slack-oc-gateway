@@ -17,25 +17,32 @@ Enable Socket Mode and create an app-level token with `connections:write`. Add b
 
 Set `SLACK_ALLOWED_USER_IDS` to the Slack member IDs allowed to create and continue OpenCode sessions. The allowlist is required; an empty allowlist prevents startup.
 
+### Syncing the manifest
+
 The repository `manifest.json` is the source of truth for the app's slash commands, OAuth scopes, and event subscriptions. Whenever you add or change a Slack command (for example, a new slash command or `/oc` usage hint), update `manifest.json` and sync it to the linked app:
 
 ```sh
-slack-cli manifest diff
-slack-cli manifest sync --manifest-source=local
+make manifest-diff
+make sync-manifest
 ```
 
-Then restart the app with `slack-cli run --app=local` so it picks up the new command. If the manifest changes OAuth scopes, reinstall the app to grant the new permissions. Use `slack-cli manifest sync --manifest-source=remote` instead if you edited the manifest in the Slack app settings UI and want to pull it back into the project.
+Restart the app with `make run` so it picks up the new command. If the manifest changes OAuth scopes, reinstall the app to grant the new permissions:
+
+```sh
+slack-cli app install --manifest-source=local
+```
+
+Use `slack-cli manifest sync --manifest-source=remote` instead if you edited the manifest in the Slack app settings UI and want to pull it back into the project.
 
 ## Configure and run
 
 ```sh
 cp .env.example .env
 # Edit .env and set the Slack credentials, allowed user IDs, and Dev directory.
-npm ci
-slack-cli run --app=local
+make run
 ```
 
-For a direct local run, use `npm start`; the package script loads `.env` and starts the same TypeScript entry point.
+`make run` installs dependencies when needed, validates the Node.js version, `.env` settings, and OpenCode CLI, and starts the gateway. For a direct local run, use `npm start`; the package script loads `.env` and starts the same TypeScript entry point. Use `make dev` for watch mode, `make setup` to prepare dependencies and `.env` without starting, and `make check` to run lint and typecheck.
 
 Set `OPENCODE_BASE_DIR` to the absolute path of the directory containing your development projects. Projects are not available to the bot until an authorized user opts them in through Slack. Use these commands:
 
